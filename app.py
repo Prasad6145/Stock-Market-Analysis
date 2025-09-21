@@ -497,6 +497,10 @@ with gr.Blocks(theme=custom_theme) as demo:
     - **Long-term Investing**: Use higher sensitivity focusing on trend indicators
     - **Combine**: Using multiple indicators helps confirm signals and reduce false positives
     """)
+import os
 
-# Launch the interface
-demo.launch()
+if __name__ == "__main__":
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
